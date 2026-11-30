@@ -181,6 +181,25 @@
   .final p{color:#a8b0c0;margin-bottom:20px}
   .final .cta{background:var(--accent);color:#06101f}
 
+
+  /* ---------- 复制按钮 / 提示 ---------- */
+  button.cta{border:0;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+  .mini{
+    border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;
+    font:inherit;font-size:12px;padding:1px 8px;border-radius:6px;margin-left:6px;
+    opacity:.75;vertical-align:middle;
+  }
+  .mini:hover{opacity:1}
+  #toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px);
+    background:#161a22;color:#fff;border:1px solid #2b3140;
+    padding:11px 18px;border-radius:10px;font-size:14.5px;line-height:1.4;
+    max-width:86vw;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;z-index:99;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
   /* ---------- 底部悬浮 ---------- */
   .bar{
     position:fixed;left:0;right:0;bottom:0;z-index:9;
@@ -321,10 +340,16 @@
   <div class="final" id="contact">
     <h2>先跑一遍，再谈钱</h2>
     <p>把域名发我，20 分钟内给你三个具体问题。</p>
-    <a class="cta" href="mailto:11213310@qq.com">发域名给我</a>
+
+    <button class="cta" type="button" data-copy="sourlei"
+            data-toast="微信号已复制：sourlei　去微信搜索添加">复制微信号 sourlei</button>
+
     <p class="small" style="margin:16px 0 0;color:#8d95a6">
-      微信：sourlei　·　回复时间：工作日 2 小时内
+      或发邮件：<a href="mailto:11213310@qq.com" style="color:#9fc0ff">11213310@qq.com</a>
+      <button class="mini" type="button" data-copy="11213310@qq.com"
+              data-toast="邮箱已复制">复制</button>
     </p>
+    <p class="small" style="margin:10px 0 0;color:#78818f">工作日 2 小时内回复 · 只看域名，不用给密码</p>
   </div>
 
   <footer>
@@ -342,5 +367,46 @@
   <a class="cta" href="#contact">现在开始</a>
 </div>
 
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(t);
+    }
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = t;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, t.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? res() : rej(new Error('copy failed'));
+    });
+  }
+
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function show(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('on'); }, 2600);
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var val = el.getAttribute('data-copy');
+      var msg = el.getAttribute('data-toast') || ('已复制：' + val);
+      copyText(val).then(function () { show(msg); })
+                    .catch(function () { show('复制失败，请手动记下：' + val); });
+    });
+  });
+})();
+</script>
 </body>
 </html>
