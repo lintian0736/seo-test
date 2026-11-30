@@ -3,83 +3,343 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- GSC_VERIFY: 验证标签插在这一行下面 -->
-<title>SEO 技术服务 · 网站技术体检与收录诊断</title>
-<meta name="description" content="提供网站技术 SEO 体检、收录诊断、sitemap 与结构化数据修复。20 分钟出报告，每条问题可自行验证。">
+
+<!--
+==========================================================
+  落地页 · 深色版（填空说明）
+==========================================================
+  要改的只有 4 个占位符 + 价格：
+    【你的品牌】【你的域名】【你的邮箱】【你的微信号】
+    价格表里的 ¥300-600 等
+
+  另外：og:image 指到 /og.jpg，你没有这张图就删掉整行。
+
+  跟浅色版结构完全一致，只换了配色：
+    · 深色底 + 冷色高光，偏"技术团队"观感
+    · 正文对比度按 WCAG AA 调过，不是随便压暗
+==========================================================
+-->
+
+<title>网站搜不到？20 分钟查清技术问题 · 【你的品牌】</title>
+<meta name="description" content="抓取全站前 30 页，检查 11 项技术指标，输出 0-100 分体检报告与逐页明细。每条问题都可自行验证，先看报告再谈钱。">
 <link rel="canonical" href="https://lintian0736.github.io/seo-test/">
-<meta property="og:title" content="SEO 技术服务 · 网站技术体检">
-<meta property="og:description" content="技术 SEO 体检、收录诊断、Sitemap 修复。报告每一条问题都可复现。">
+
 <meta property="og:type" content="website">
+<meta property="og:title" content="网站搜不到？20 分钟查清技术问题">
+<meta property="og:description" content="11 项技术检查，0-100 分报告，每条问题可自行验证。">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "SEO 技术服务",
+  "name": "【你的品牌】",
   "description": "网站技术 SEO 体检、收录诊断与修复",
+  "url": "https://lintian0736.github.io/seo-test/",
   "areaServed": "CN",
-  "serviceType": ["技术SEO审计", "收录诊断", "站点地图修复"]
+  "serviceType": ["技术SEO审计", "收录诊断", "站点地图修复", "结构化数据"]
 }
 </script>
+
 <style>
-  :root{--fg:#1b1b1f;--muted:#6b6b76;--line:#e6e6ea;--accent:#0a6cff}
+  :root{
+    --bg:#0b0d11;
+    --bg-2:#0e1117;
+    --card:#12151c;
+    --card-2:#171b24;
+    --line:#232833;
+    --line-2:#2e3542;
+    --ink:#eef1f7;
+    --body:#c6ccd9;
+    --muted:#98a1b3;
+    --accent:#5b9dff;
+    --accent-d:#3d82ee;
+    --accent-dim:rgba(91,157,255,.14);
+    --ok:#4ade80;
+    --warn:#ff8080;
+  }
   *{box-sizing:border-box}
-  body{margin:0;font:16px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg);background:#fbfbfc}
-  .wrap{max-width:760px;margin:0 auto;padding:56px 24px}
-  h1{font-size:30px;line-height:1.3;margin:0 0 12px}
-  h2{font-size:19px;margin:36px 0 10px}
-  p{color:#333}
-  .lead{color:var(--muted);font-size:17px}
-  ul{padding-left:20px}
-  li{margin:6px 0}
-  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
-  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
-  th{color:var(--muted);font-weight:600}
-  .box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:#fff;margin:20px 0}
-  code{background:#f0f0f4;padding:2px 6px;border-radius:4px;font-size:14px}
-  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  a{color:var(--accent);text-decoration:none}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--body);
+    font:17px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    padding-bottom:78px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{color:var(--ink);letter-spacing:-.02em}
+  h1{font-size:30px;line-height:1.34;margin:0 0 14px}
+  h2{font-size:21px;margin:46px 0 14px}
+  h3{font-size:17px;margin:0 0 6px}
+  p{margin:0 0 14px;color:var(--body)}
+  .muted{color:var(--muted)}
+  .small{font-size:15px}
+  a{color:var(--accent)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 0 36px;border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-120px 0 auto 0;height:340px;
+    background:radial-gradient(60% 100% at 50% 0%,rgba(91,157,255,.16),transparent 72%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);font-weight:800;margin-bottom:14px;
+    padding:5px 11px;border:1px solid var(--accent-dim);border-radius:999px;
+    background:rgba(91,157,255,.07);
+  }
+  .sub{font-size:18px;color:#aeb6c6;margin-bottom:24px;position:relative}
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#06101f;text-decoration:none;
+    padding:15px 26px;border-radius:10px;font-weight:800;font-size:17px;
+    box-shadow:0 8px 26px rgba(91,157,255,.28);
+    transition:background .15s ease;
+  }
+  .cta:hover{background:var(--accent-d);color:#fff}
+  .risk{position:relative;margin-top:16px;font-size:15px;color:var(--ok);font-weight:700}
+
+  /* ---------- 痛点 ---------- */
+  .pains{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+  .pain{display:flex;gap:14px;padding:17px 18px;border-bottom:1px solid var(--line)}
+  .pain:last-child{border-bottom:0}
+  .pain .n{color:var(--warn);font-weight:800;flex:0 0 auto;font-variant-numeric:tabular-nums}
+  .pain span:last-child{color:#b9c0ce}
+
+  /* ---------- 交付 ---------- */
+  .grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+  .card{
+    border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:17px 18px;
+  }
+  .card .tag{
+    font-size:11.5px;color:var(--accent);font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:6px;
+  }
+
+  /* ---------- 证据 ---------- */
+  .shot{
+    border:1px dashed var(--line-2);border-radius:12px;background:var(--bg-2);
+    padding:38px 18px;text-align:center;color:var(--muted);font-size:15px;
+  }
+  .shot img{max-width:100%;display:block;border-radius:8px}
+
+  /* ---------- 价格 ---------- */
+  table{
+    border-collapse:separate;border-spacing:0;width:100%;font-size:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  th,td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{
+    background:var(--card-2);font-size:13px;color:var(--muted);
+    font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  }
+  tr:last-child td{border-bottom:0}
+  td{color:#bcc3d1}
+  td b{color:var(--ink)}
+  .price{color:var(--accent);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* ---------- 窄屏表格 ---------- */
+  @media (max-width:520px){
+    table{table-layout:fixed}
+    th,td{padding:11px 9px;font-size:14px}
+    th:nth-child(1),td:nth-child(1){width:26%}
+    th:nth-child(2),td:nth-child(2){width:42%}
+    th:nth-child(3),td:nth-child(3){width:32%}
+    .price{font-size:13.5px;white-space:nowrap}
+  }
+
+  /* ---------- 流程 ---------- */
+  ol.steps{margin:10px 0 0;padding-left:24px;color:#bcc3d1}
+  ol.steps li{margin:12px 0}
+  ol.steps li::marker{color:var(--accent);font-weight:800}
+  ol.steps b{display:block;color:var(--ink)}
+
+  /* ---------- FAQ ---------- */
+  details{
+    border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:15px 18px;margin:10px 0;
+  }
+  details[open]{border-color:var(--line-2);padding-bottom:16px}
+  summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+ ";color:var(--accent);font-weight:800}
+  details[open] summary::before{content:"− "}
+  details p{margin:11px 0 0;color:#b3bac8}
+
+  /* ---------- 结尾 CTA ---------- */
+  .final{
+    margin:54px 0 0;padding:30px 22px;border-radius:16px;text-align:center;
+    background:
+      radial-gradient(120% 120% at 50% 0%,rgba(91,157,255,.22),transparent 60%),
+      linear-gradient(160deg,#111826,#0d1219);
+    border:1px solid var(--line-2);
+  }
+  .final h2{color:var(--ink);margin:0 0 10px}
+  .final p{color:#a8b0c0;margin-bottom:20px}
+  .final .cta{background:var(--accent);color:#06101f}
+
+  /* ---------- 底部悬浮 ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:9;
+    background:rgba(11,13,17,.94);
+    border-top:1px solid var(--line);
+    backdrop-filter:saturate(180%) blur(10px);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;justify-content:space-between;
+  }
+  .bar .who{font-size:13.5px;color:var(--muted);line-height:1.4}
+  .bar .who b{color:var(--ink);font-size:15px}
+  .bar .cta{padding:11px 18px;font-size:15px;box-shadow:none}
+
+  footer{margin:48px 0 26px;color:#7f8798;font-size:14px;text-align:center}
+  footer .small{color:#6f7787}
 </style>
 </head>
 <body>
+
 <div class="wrap">
 
-  <h1>网站技术 SEO 体检</h1>
-  <p class="lead">查清"搜索引擎为什么看不懂你的站"，出报告，每条问题可自行验证。</p>
+  <!-- ① HERO -->
+  <header class="hero">
+    <span class="eyebrow">技术 SEO 体检</span>
 
-  <div class="box">
-    <strong>一句话</strong>
-    <p style="margin:8px 0 0">20 分钟抓取全站前 30 页，检查 11 项技术指标，输出 0-100 分的体检报告和逐页明细。</p>
+    <!-- 改这里：一句话说清"客户能得到什么" -->
+    <h1>网站搜不到？20 分钟查清是哪里出了问题</h1>
+
+    <!-- 改这里：给谁 + 怎么做 + 多久 -->
+    <p class="sub">抓取全站前 30 页，检查 11 项技术指标，出一份 0-100 分的体检报告。
+      每条问题你都能自己打开网页验证，不用信我。</p>
+
+    <a class="cta" href="#contact">免费快检 5 页 →</a>
+
+    <!-- 改这里：风险逆转 -->
+    <div class="risk">先看问题，再谈钱。看不到真问题，不收一分。</div>
+  </header>
+
+  <!-- ② 痛点 -->
+  <h2>这些情况，是不是你现在的样子</h2>
+  <div class="pains">
+    <div class="pain"><span class="n">01</span><span>网站做了半年，百度搜品牌名能找到，搜业务词一条都没有。</span></div>
+    <div class="pain"><span class="n">02</span><span>找了人做"SEO 优化"，交了三个月钱，只拿到几张"排名上升"的截图，没有订单。</span></div>
+    <div class="pain"><span class="n">03</span><span>知道自己站有问题，但不知道问题在哪，也不知道该让谁改。</span></div>
   </div>
 
-  <h2>查什么</h2>
+  <!-- ③ 交付物 -->
+  <h2>你会拿到什么</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">报告</div>
+      <h3>技术体检报告</h3>
+      <p class="small muted" style="margin:0">0-100 分，问题按严重程度排序，每条附改法。</p>
+    </div>
+    <div class="card">
+      <div class="tag">明细</div>
+      <h3>逐页数据表</h3>
+      <p class="small muted" style="margin:0">每页的 title 长度、desc 长度、H1 数量、字数、响应耗时。</p>
+    </div>
+    <div class="card">
+      <div class="tag">对比</div>
+      <h3>竞品横向表</h3>
+      <p class="small muted" style="margin:0">3 个对手站同口径检查，一张表看出差在哪。</p>
+    </div>
+    <div class="card">
+      <div class="tag">复检</div>
+      <h3>改完再跑一次</h3>
+      <p class="small muted" style="margin:0">同一套算法跑两次，分数变化摆给你看。</p>
+    </div>
+  </div>
+
+  <!-- ④ 证据：跑出第一份报告就把截图放这 -->
+  <h2>报告长什么样</h2>
+  <div class="shot">
+    <!-- <img src="report.png" alt="技术 SEO 体检报告样例"> -->
+    截图位：把你的体检报告截一张（打码客户域名），放在这里。
+  </div>
+  <p class="small muted" style="margin-top:10px">
+    每一行都能复现：我给你网址，你自己 F12 看源码，对得上才算数。
+  </p>
+
+  <!-- ⑤ 价格 -->
+  <h2>服务与价格</h2>
   <table>
-    <tr><th>项目</th><th>判定标准</th></tr>
-    <tr><td>title</td><td>有无、长度、是否全站重复</td></tr>
-    <tr><td>meta description</td><td>有无、长度、是否重复</td></tr>
-    <tr><td>H1</td><td>是否恰好一个</td></tr>
-    <tr><td>图片 alt</td><td>覆盖率</td></tr>
-    <tr><td>canonical</td><td>是否缺失</td></tr>
-    <tr><td>robots</td><td>是否误设 noindex</td></tr>
-    <tr><td>结构化数据</td><td>是否有 JSON-LD</td></tr>
-    <tr><td>sitemap / robots.txt</td><td>是否存在</td></tr>
-    <tr><td>内容厚度</td><td>是否低于 300 字</td></tr>
-    <tr><td>响应耗时</td><td>是否超过 2 秒</td></tr>
+    <tr><th>服务</th><th>内容</th><th>价格</th></tr>
+    <tr><td><b>技术体检</b></td><td>20-30 页，11 项检查</td><td class="price">¥300-600</td></tr>
+    <tr><td><b>体检 + 竞品对比</b></td><td>加 3 个对手横向表 + 答疑</td><td class="price">¥800-1500</td></tr>
+    <tr><td><b>落地修改</b></td><td>改页面 + 复检出对比</td><td class="price">¥1500-5000</td></tr>
+    <tr><td><b>月度维护</b></td><td>每天自动巡检 + 周报</td><td class="price">¥800-1500/月</td></tr>
   </table>
 
-  <h2>交付</h2>
-  <ul>
-    <li>技术体检报告（Markdown / PDF，带技术分）</li>
-    <li>页面明细 CSV（每页 title 长度、desc 长度、H1 数、字数、耗时）</li>
-    <li>按严重程度排序的问题清单与改法</li>
-  </ul>
+  <!-- ⑥ 流程 -->
+  <h2>怎么合作</h2>
+  <ol class="steps">
+    <li><b>你给域名</b>只要域名，不用给后台密码、不用给账号。</li>
+    <li><b>免费快检 5 页</b>我先甩你三个具体问题，这个不收费。</li>
+    <li><b>看报告再决定</b>觉得值得改，再谈落地；不值得，到此为止。</li>
+    <li><b>改完复检</b>同一套标准跑第二次，分数变化摆出来。</li>
+  </ol>
 
-  <h2>说清楚的边界</h2>
-  <p>只做技术层：让搜索引擎能正确抓取和理解你的站。<strong>不承诺排名</strong>——排名取决于内容质量、竞争强度与站点权重，任何人承诺"X 个月上首页"都不可信。</p>
+  <!-- ⑦ FAQ -->
+  <h2>常见问题</h2>
+
+  <details>
+    <summary>能保证排名上首页吗？</summary>
+    <p>不能，谁保证谁是骗你。排名的变量是内容质量、对手强度、站点历史，这三样不在我控制内。
+       我能保证的是：技术问题清零、收录通道正常 —— 这两件事可以验证。</p>
+  </details>
+
+  <details>
+    <summary>为什么不直接帮我写文章、做外链？</summary>
+    <p>因为技术问题是地基。地基没打好，写再多文章也是往漏水的桶里倒水。
+       我先把抓取和索引这条路修通，内容和外链才有意义。</p>
+  </details>
+
+  <details>
+    <summary>要给我网站后台权限吗？</summary>
+    <p>体检不需要，只给域名就行。要我动手改才需要权限；你要是不放心，
+       我给方案，你找人改，价格减半。</p>
+  </details>
+
+  <details>
+    <summary>多久能看到效果？</summary>
+    <p>技术问题改完立即见效（分数、死链数、收录状态都能当场看）。
+       收录一般 1-4 周。流量要看内容和竞争，3-6 个月起步，且不保证。</p>
+  </details>
+
+  <details>
+    <summary>我的站是纯前端渲染（Vue/React），能查吗？</summary>
+    <p>能查，但会有盲区 —— 这类站如果正文靠 JS 渲染，抓取到的可能是空壳。
+       这种情况我会直接告诉你，而不是硬出一份没用的报告。</p>
+  </details>
+
+  <!-- ⑧ 结尾 CTA -->
+  <div class="final" id="contact">
+    <h2>先跑一遍，再谈钱</h2>
+    <p>把域名发我，20 分钟内给你三个具体问题。</p>
+    <a class="cta" href="mailto:【你的邮箱】">发域名给我</a>
+    <p class="small" style="margin:16px 0 0;color:#8d95a6">
+      微信：【你的微信号】　·　回复时间：工作日 2 小时内
+    </p>
+  </div>
 
   <footer>
-    <p>本页为技术接入测试页。联系方式请通过正式渠道获取。</p>
+    © 2026 【你的品牌】 · 技术 SEO 服务
+    <br>
+    <span class="small">不承诺排名，只交付可验证的技术改进。</span>
   </footer>
 
 </div>
+
+<div class="bar">
+  <div class="who">
+    <b>免费快检 5 页</b><br>先看问题，再谈钱
+  </div>
+  <a class="cta" href="#contact">现在开始</a>
+</div>
+
 </body>
 </html>
